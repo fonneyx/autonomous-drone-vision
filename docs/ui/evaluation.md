@@ -13,8 +13,8 @@
 
 | № | Тапсырма | Жолы бар ма? | Табылған мәселе | Не түзетілді |
 |---|---|---|---|---|
-| 1 | Тіркелу, содан кейін жүйеге кіру (01 Sign in → 02 Register → 01 Sign in → 03 Home) | Иә | Табылмады | Өзгеріс жоқ |
-| 2 | Ұшып жүрген дронды қондыру (03 Home → LAND → 05 Send command → Send LAND) | Иә | LAND батырмасы бірден орындалмайды, форманы растау керек | Өзгеріс жоқ |
+| 1 | Тіркелу, содан кейін жүйеге кіру (01 Sign in → 02 Register → 01 Sign in → 03 Home) | Иә | «Save» батырмасын басқаннан кейін не болатыны жазылмаған: жүйеге бөлек кіру керегі түсініксіз | «After saving you return to Sign in» түсіндірмесі қосылды |
+| 2 | Ұшып жүрген дронды қондыру (03 Home → LAND → 05 Send command → Send LAND) | Иә | LAND батырмасы бірден орындалмайды, форманы растау керек, бірақ бұл экрандарда жазылмаған | Батырма «LAND (confirm)» деп аталды; формаға «Not sent yet: press Send LAND to confirm» ескертуі қосылды |
 | 3 | Команданың неге орындалмағанын тауып, түзету (03 Home хабарламасы → 06 Command log) | Иә | Қабылданбаған команда stop, ал хабарлама land белгісін (жұдырық) көрсететін; хабарламадан журналға өту жолы жоқ еді | Stop белгісі (ашық алақан) көрсетілді; «Open log» батырмасы қосылды |
 
 ## Тексеруден кейін енгізілген өзгерістер
@@ -23,3 +23,5 @@
 |---|---|---|
 | Хабарламадағы қол белгісі қабылданбаған командаға сәйкес келмеді | «fist = land, 1.5 s» орнына «open palm = stop, 1.0 s» | [03-home-command-ignored](screens/03-home-command-ignored.png) |
 | Хабарламадан командалар журналына тікелей өту жолы болмады | «Open log» батырмасы қосылды | [03-home-command-ignored](screens/03-home-command-ignored.png), [навигация](navigation.png) |
+| Тіркелгеннен кейінгі қадам көрсетілмеді | «After saving you return to Sign in. Sign in with this email.» түсіндірмесі қосылды | [02-register](screens/02-register.png), [02-register-errors](screens/02-register-errors.png) |
+| LAND командасын растау керегі жазылмады | «LAND (confirm)» батырмасы және формадағы ескерту | [03-home](screens/03-home.png), [05-send-command](screens/05-send-command.png) |
