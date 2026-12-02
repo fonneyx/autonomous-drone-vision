@@ -184,8 +184,8 @@ def start_flight() -> Screen:
 
 def send_command() -> Screen:
     s = Screen("05-send-command", "Send command", user="Timur Akhmetov", back="Home")  # command_event 9
-    s.text(24, 116, 900, 24, "The dashboard path of the landing scenario: saved in command_event with "
-           "source = dashboard, then checked by the command arbiter.", 12, color=GREY)
+    s.text(24, 116, 900, 24, "The dashboard path of the landing scenario: the command goes straight to the "
+           "arbiter. The database only records it.", 12, color=GREY)
     s.field(24, 150, 420, "Flight", "Flight 4  -  Falcon F450  -  real", kind="select", required=True,
             hint="Flights of the signed-in operator")
     s.field(24, 240, 420, "Command", "land", kind="select", required=True,
@@ -193,12 +193,13 @@ def send_command() -> Screen:
     s.field(24, 330, 420, "Reason", "dashboard button", required=True, hint="Up to 80 characters")
     s.field(24, 420, 200, "Source", "dashboard", readonly=True)
     s.field(244, 420, 200, "Time", "2026-11-24 17:03:30", kind="datetime", readonly=True)
+    s.field(24, 490, 420, "Decision", "accepted or rejected, set by the arbiter", readonly=True)
     s.rect(500, 150, 436, 170, fill=PAPER, stroke=LINE, rounded=True)
     s.text(516, 160, 400, 26, "What happens next", 12.5, bold=True)
     s.text(516, 192, 410, 110,
-           "1. The arbiter checks priority and flight mode.\n2. The command is saved as accepted or rejected\n"
-           "    with its reason.\n3. LAND is sent to ArduPilot over MAVLink.\n4. The status on Home changes "
-           "to Landing.", 12)
+           "1. The arbiter checks priority and flight mode.\n2. If accepted, LAND is sent to ArduPilot over MAVLink\n"
+           "    and the status on Home changes to Landing.\n3. If rejected, Home shows the reason.\n"
+           "4. The decision is recorded in command_event.\n    The drone does not wait for the database.", 12)
     s.line(0, 560, 960, 560)
     s.button(24, 580, 160, "Send LAND", primary=True)
     s.button(196, 580, 120, "Cancel")

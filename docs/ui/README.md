@@ -20,7 +20,7 @@ Requirement IDs refer to [requirements](../requirements.md).
 | [02 Register operator](screens/02-register.png) · [with errors](screens/02-register-errors.png) | R1 | operator | full_name, email, consent_given_at, template_path |
 | [03 Home - live flight](screens/03-home.png) · [command ignored](screens/03-home-command-ignored.png) | R4, R5, R6, R7 | flight, telemetry_sample, drone, command_event | flight_id, environment; flight_mode, altitude_m, battery_pct, distance_to_operator_m, recorded_at; name; command, source, decision, reason, created_at |
 | [04 Start flight](screens/04-start-flight.png) | R3 | flight, flight_model, drone, ml_model | operator_id, drone_id, environment, started_at; model_id |
-| [05 Send command](screens/05-send-command.png) | R4, R5 | command_event | flight_id, command, reason, source, created_at (decision set by the arbiter) |
+| [05 Send command](screens/05-send-command.png) | R4, R5 | command_event | flight_id, command, reason, source, created_at, decision (read-only, set by the arbiter) |
 | [06 Command log](screens/06-command-log.png) | R4, R7 | command_event, flight, operator, drone | created_at, source, command, decision, reason; full_name; name |
 | [07 Flight reports](screens/07-flight-reports.png) | R8 | flight, flight_model, ml_model, telemetry_sample, command_event | queries Q2 and Q3 in schema.sql |
 
