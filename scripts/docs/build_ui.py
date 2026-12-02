@@ -129,6 +129,7 @@ def home(ignored: bool = False) -> Screen:
                  f"Only {USER} can command this drone. Face the camera alone and hold\n"
                  "the sign again (open palm = stop, 1.0 s), or press STOP or LAND below.")
         s.button(696, 352, 100, "Dismiss", color=INK)
+        s.button(696, 408, 100, "Open log", primary=True)
     else:
         _person(s, 410, 170, 130, 220)
         _panel(s, 560, 182, 190, 80)
@@ -275,7 +276,7 @@ def navigation() -> Diagram:
     d.edge("s02", (1, 0.3), "s02", (1, 0.75), "Save with an empty or\nwrong field: show errors",
            points=[(330, 527), (330, 567.5)], label_at=(420, 547))
     # home <-> screens on the right
-    forward = ["Start flight button", "LAND or More commands button", "Command log button", "Flight reports button"]
+    forward = ["Start flight button", "LAND or More commands button", "Command log or Open log button", "Flight reports button"]
     back = ["Start flight or Cancel", "Send LAND or Cancel", "← Home link", "Back button"]
     for i, (sid, _, _) in enumerate(right):
         cy = 105 + i * 180
