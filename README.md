@@ -70,7 +70,7 @@ Five colours are used, on neutral white and light grey backgrounds. Each status 
 | Grey | `#8c959f` | flight ended (`flight.ended_at` set), hints, read-only fields |
 | Ink | `#1f2328` | text, dark panels on the live video |
 
-Error messages and the usability test: [docs/ui](docs/ui/README.md#errors), [evaluation](docs/ui/evaluation.md).
+Error messages and the interface walkthrough: [docs/ui](docs/ui/README.md#errors), [evaluation](docs/ui/evaluation.md).
 
 ## Getting started
 

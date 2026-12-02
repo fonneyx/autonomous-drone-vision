@@ -46,4 +46,4 @@ The registration form checks the full name (empty), the email (format) and the c
 
 ## Evaluation
 
-The usability test with a first-time user is planned; its tasks are in [evaluation.md](evaluation.md).
+A step-by-step walkthrough of three tasks, done without a test user, is in [evaluation.md](evaluation.md).

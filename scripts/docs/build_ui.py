@@ -127,7 +127,7 @@ def home(ignored: bool = False) -> Screen:
         s.text(378, 196, 204, 26, f"Searching for {USER}", 11.5, color=LINE)
         s.banner(150, 344, 660, 112, "Command ignored: the hand belongs to another person.",
                  f"Only {USER} can command this drone. Face the camera alone and hold\n"
-                 "the sign again (fist = land, 1.5 s), or press STOP or LAND below.")
+                 "the sign again (open palm = stop, 1.0 s), or press STOP or LAND below.")
         s.button(696, 352, 100, "Dismiss", color=INK)
     else:
         _person(s, 410, 170, 130, 220)
