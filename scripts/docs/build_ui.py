@@ -61,6 +61,7 @@ def register(errors: bool = False) -> Screen:
     s.line(0, 560, 960, 560)
     s.button(24, 580, 140, "Save", primary=True)
     s.button(176, 580, 120, "Cancel")
+    s.text(312, 580, 600, 36, "After saving you return to Sign in. Sign in with this email.", 12, color=GREY)
     return s
 
 
@@ -148,8 +149,8 @@ def home(ignored: bool = False) -> Screen:
     # actions
     s.rect(0, 560, 960, 80, fill=PAPER, stroke=GREY)
     s.button(24, 582, 110, "STOP", primary=True)
-    s.button(146, 582, 110, "LAND", primary=True)
-    s.button(268, 582, 150, "More commands")
+    s.button(146, 582, 140, "LAND (confirm)", primary=True)
+    s.button(298, 582, 150, "More commands")
     s.button(490, 582, 130, "Start flight")
     s.button(632, 582, 140, "Command log")
     s.button(784, 582, 150, "Flight reports")
@@ -204,6 +205,7 @@ def send_command() -> Screen:
     s.line(0, 560, 960, 560)
     s.button(24, 580, 160, "Send LAND", primary=True)
     s.button(196, 580, 120, "Cancel")
+    s.text(332, 580, 600, 36, "Not sent yet: press Send LAND to confirm. Until then the drone keeps flying.", 12)
     return s
 
 
