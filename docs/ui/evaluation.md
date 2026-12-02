@@ -1,23 +1,25 @@
-# Interface evaluation
+# Интерфейсті бағалау
 
-**Status: planned, not done yet.** A first-time user tries the wireframes ([navigation](navigation.png),
-[screens](screens/)) without help. They get the three tasks below one at a time and think aloud. Nobody explains the
-screens beforehand.
+**Күйі: жоспарланған, әлі өткізілген жоқ.** Жүйені бірінші рет көріп отырған адам макеттерді
+([навигация](navigation.png), [экрандар](screens/)) көмексіз қарап шығады. Оған төмендегі үш тапсырма бір-бірлеп
+беріледі, ол ойын дауыстап айтып отырады. Экрандар алдын ала түсіндірілмейді.
 
-- **Evaluator:** _name, group_
-- **Date:** _YYYY-MM-DD_
-- **Material:** PNG wireframes in `docs/ui/screens/`, opened in order of the navigation diagram
+- **Бағалаушы:** _аты-жөні, тобы_
+- **Күні:** _ЖЖЖЖ-АА-КК_
+- **Материал:** `docs/ui/screens/` ішіндегі PNG макеттер, навигация диаграммасының ретімен ашылады
 
-## Tasks and results
+Экрандардағы жазулар ағылшын тілінде, сондықтан экран мен батырма атаулары аударылмаған.
 
-| # | Task given to the evaluator | Done? | Where they struggled | What was changed |
+## Тапсырмалар және нәтижелер
+
+| № | Бағалаушыға берілген тапсырма | Орындалды ма? | Қай жерде қиналды | Не түзетілді |
 |---|---|---|---|---|
-| 1 | "You are a new operator. Register yourself, then sign in." (02 Register → 01 Sign in → 03 Home) | | | |
-| 2 | "The drone is flying. Land it from the dashboard." (03 Home → LAND → 05 Send command → Send LAND) | | | |
-| 3 | "A command you gave was ignored. Find out why, and fix it." (03 Home banner → 06 Command log) | | | |
+| 1 | «Сіз жаңа операторсыз. Тіркеліңіз, содан кейін жүйеге кіріңіз.» (02 Register → 01 Sign in → 03 Home) | | | |
+| 2 | «Дрон ұшып жүр. Оны басқару панелінен қондырыңыз.» (03 Home → LAND → 05 Send command → Send LAND) | | | |
+| 3 | «Сіз берген команда орындалмады. Себебін тауып, қатені түзетіңіз.» (03 Home хабарламасы → 06 Command log) | | | |
 
-## Changes made after the evaluation
+## Бағалаудан кейін енгізілген өзгерістер
 
-| Feedback | Change | Screen |
+| Ескерту | Өзгеріс | Экран |
 |---|---|---|
 | | | |
