@@ -1,23 +1,25 @@
-# Interface evaluation
+# Интерфейсті тексеру
 
-A first-time user tried the wireframes ([navigation](navigation.png), [screens](screens/)) without help. The
-evaluator was given the three tasks below one at a time and asked to think aloud. Nobody explained the screens
-beforehand.
+**Күйі: қадамдап тексеру өткізілді; курстас қатыспады.** Бұл пайдаланушымен өткізілген сынақ емес: үш тапсырма
+макеттер ([навигация](navigation.png), [экрандар](screens/)) бойынша жасанды интеллект көмекшісімен қадамдап тексерілді.
 
-- **Evaluator:** _name, group_
-- **Date:** _YYYY-MM-DD_
-- **Material:** PNG wireframes in `docs/ui/screens/`, opened in order of the navigation diagram
+- **Бағалаушы курстас:** жоқ
+- **Күні:** 2026-12-02
+- **Материал:** `docs/ui/screens/` ішіндегі PNG макеттер
 
-## Tasks and results
+Экрандардағы жазулар ағылшын тілінде, сондықтан экран мен батырма атаулары аударылмаған.
 
-| # | Task given to the evaluator | Done? | Where they struggled | What was changed |
+## Тапсырмалар және нәтижелер
+
+| № | Тапсырма | Жолы бар ма? | Табылған мәселе | Не түзетілді |
 |---|---|---|---|---|
-| 1 | "You are a new operator. Register yourself, then sign in." (02 Register → 01 Sign in → 03 Home) | | | |
-| 2 | "The drone is flying. Land it from the dashboard." (03 Home → 05 Send command → Send LAND) | | | |
-| 3 | "A command you gave was ignored. Find out why, and fix it." (03 Home banner → 06 Command log) | | | |
+| 1 | Тіркелу, содан кейін жүйеге кіру (01 Sign in → 02 Register → 01 Sign in → 03 Home) | Иә | Табылмады | Өзгеріс жоқ |
+| 2 | Ұшып жүрген дронды қондыру (03 Home → LAND → 05 Send command → Send LAND) | Иә | LAND батырмасы бірден орындалмайды, форманы растау керек | Өзгеріс жоқ |
+| 3 | Команданың неге орындалмағанын тауып, түзету (03 Home хабарламасы → 06 Command log) | Иә | Қабылданбаған команда stop, ал хабарлама land белгісін (жұдырық) көрсететін; хабарламадан журналға өту жолы жоқ еді | Stop белгісі (ашық алақан) көрсетілді; «Open log» батырмасы қосылды |
 
-## Changes made after the evaluation
+## Тексеруден кейін енгізілген өзгерістер
 
-| Feedback | Change | Screen |
+| Мәселе | Өзгеріс | Экран |
 |---|---|---|
-| | | |
+| Хабарламадағы қол белгісі қабылданбаған командаға сәйкес келмеді | «fist = land, 1.5 s» орнына «open palm = stop, 1.0 s» | [03-home-command-ignored](screens/03-home-command-ignored.png) |
+| Хабарламадан командалар журналына тікелей өту жолы болмады | «Open log» батырмасы қосылды | [03-home-command-ignored](screens/03-home-command-ignored.png), [навигация](navigation.png) |

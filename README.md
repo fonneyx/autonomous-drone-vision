@@ -38,6 +38,40 @@ Only the operator, people who agreed to be followed and the operator's own vehic
 Everything is written to PostgreSQL for replay and reports; the database is never in the control loop. Details are
 in [docs/architecture.md](docs/architecture.md).
 
+## Interface
+
+Design of the web dashboard, not built yet. All screens are in [docs/ui/screens](docs/ui/screens) as PNG and draw.io.
+
+<img src="docs/ui/screens/03-home.png" alt="Live flight screen, wireframe" width="720">
+
+Navigation between screens ([PNG](docs/ui/navigation.png), [draw.io](docs/ui/navigation.drawio)):
+
+<img src="docs/ui/navigation.png" alt="Navigation between screens" width="720">
+
+Requirement IDs refer to [docs/requirements.md](docs/requirements.md).
+
+| Screen | Requirement | Table | Columns |
+|---|---|---|---|
+| [01 Sign in](docs/ui/screens/01-sign-in.png) | R1 | operator | email |
+| [02 Register operator](docs/ui/screens/02-register.png) · [with errors](docs/ui/screens/02-register-errors.png) | R1 | operator | full_name, email, consent_given_at, template_path |
+| [03 Home - live flight](docs/ui/screens/03-home.png) · [command ignored](docs/ui/screens/03-home-command-ignored.png) | R4, R5, R6, R7 | flight, telemetry_sample, drone, command_event | flight_id, environment; flight_mode, altitude_m, battery_pct, distance_to_operator_m, recorded_at; name; command, source, decision, reason, created_at |
+| [04 Start flight](docs/ui/screens/04-start-flight.png) | R3 | flight, flight_model, drone, ml_model | operator_id, drone_id, environment, started_at; model_id |
+| [05 Send command](docs/ui/screens/05-send-command.png) | R4, R5 | command_event | flight_id, command, reason, source, created_at, decision (read-only, set by the arbiter) |
+| [06 Command log](docs/ui/screens/06-command-log.png) | R4, R7 | command_event, flight, operator, drone | created_at, source, command, decision, reason; full_name; name |
+| [07 Flight reports](docs/ui/screens/07-flight-reports.png) | R8 | flight, flight_model, ml_model, telemetry_sample, command_event | queries Q2 and Q3 in schema.sql |
+
+Five colours are used, on neutral white and light grey backgrounds. Each status keeps its colour on every screen.
+
+| Colour | Hex | Used for |
+|---|---|---|
+| Green | `#1a7f37` | `command_event.decision = 'accepted'` |
+| Red | `#cf222e` | `command_event.decision = 'rejected'`, error and validation messages |
+| Blue | `#0969da` | flight in the air (`flight.ended_at IS NULL`), buttons and links |
+| Grey | `#8c959f` | flight ended (`flight.ended_at` set), hints, read-only fields |
+| Ink | `#1f2328` | text, dark panels on the live video |
+
+Error messages and the interface walkthrough: [docs/ui](docs/ui/README.md#errors), [evaluation](docs/ui/evaluation.md).
+
 ## Getting started
 
 Python 3.11 or newer.

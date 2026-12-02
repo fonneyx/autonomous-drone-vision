@@ -72,7 +72,7 @@ class Screen:
     def line(self, x1, y1, x2, y2, color=LINE, lw=1.2) -> None:
         self._png.append(lambda ax: ax.plot([x1, x2], [y1, y2], color=color, lw=lw, zorder=2))
         self._xml.append(
-            f'<mxCell id="{self._id()}" style="endArrow=none;html=1;strokeColor={color};" edge="1" parent="1">'
+            f'<mxCell id="{self._id()}" style="endArrow=none;html=1;strokeColor={color};strokeWidth={lw};" edge="1" parent="1">'
             f'<mxGeometry relative="1" as="geometry"><mxPoint x="{x1}" y="{y1}" as="sourcePoint"/>'
             f'<mxPoint x="{x2}" y="{y2}" as="targetPoint"/></mxGeometry></mxCell>')
 
@@ -107,10 +107,10 @@ class Screen:
         if error:
             self.text(x + 28, y + 24, 700, 20, f"⚠ {error}", 11, color=RED)
 
-    def chip(self, x, y, status, w=86) -> None:
+    def chip(self, x, y, status, w=86, solid=False) -> None:
         color = STATUS[status]
-        self.rect(x, y, w, 22, fill="#ffffff", stroke=color, rounded=True)
-        self.text(x, y, w, 22, status, 11, bold=True, color=color, align="center")
+        self.rect(x, y, w, 22, fill=color if solid else "#ffffff", stroke=color, rounded=True)
+        self.text(x, y, w, 22, status, 11, bold=True, color="#ffffff" if solid else color, align="center")
 
     def table(self, x, y, columns: list[tuple[str, int]], rows: list[list[str]], row_h=30,
               chip_col: int | None = None) -> None:
